@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Timeline — Ruanda: dal colonialismo al genocidio</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Source+Sans+3:ital,wght@0,300;0,400;0,600;1,300&display=swap');
+
+  :root {
+    --bg: #0d0d0d;
+    --surface: #141414;
+    --surface2: #1c1c1c;
+    --border: #2a2a2a;
+    --text: #e8e0d4;
+    --muted: #7a7266;
+    --accent-red: #c0392b;
+    --accent-blue: #1a5276;
+    --accent-gold: #d4a843;
+    --accent-green: #1e8449;
+    --accent-purple: #6c3483;
+    --line: #3a3a3a;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Source Sans 3', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* HEADER */
+  header {
+    padding: 36px 60px 24px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: flex-end;
+    gap: 32px;
+  }
+
+  .header-flag {
+    font-size: 52px;
+    line-height: 1;
+  }
+
+  .header-text h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 900;
+    color: var(--text);
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+  }
+
+  .header-text .subtitle {
+    font-size: 1rem;
+    color: var(--muted);
+    font-weight: 300;
+    margin-top: 4px;
+    letter-spacing: 0.04em;
+  }
+
+  .header-hint {
+    margin-left: auto;
+    font-size: 0.8rem;
+    color: var(--muted);
+    text-align: right;
+    font-weight: 300;
+    font-style: italic;
+  }
+
+  /* MAIN LAYOUT */
+  main {
+    display: flex;
+    height: calc(100vh - 105px);
+  }
+
+  /* SIDEBAR NAV */
+  .sidebar {
+    width: 300px;
+    min-width: 300px;
+    border-right: 1px solid var(--border);
+    overflow-y: auto;
+    padding: 24px 0;
+    scrollbar-width: thin;
+    scrollbar-color: var(--border) transparent;
+  }
+
+  .sidebar-section {
+    padding: 0 20px;
+    margin-bottom: 8px;
+  }
+
+  .sidebar-section-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 8px;
+    padding-left: 4px;
+  }
+
+  .event-btn {
+    width: 100%;
+    background: none;
+    border: none;
+    cursor: pointer;
+    text-align: left;
+    padding: 12px 16px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    transition: background 0.15s;
+    margin-bottom: 2px;
+  }
+
+  .event-btn:hover {
+    background: var(--surface);
+  }
+
+  .event-btn.active {
+    background: var(--surface2);
+  }
+
+  .event-btn .year-badge {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    min-width: 46px;
+    padding: 3px 8px;
+    border-radius: 4px;
+    text-align: center;
+    color: #fff;
+  }
+
+  .event-btn .event-label {
+    font-size: 0.85rem;
+    font-weight: 400;
+    color: var(--text);
+    line-height: 1.3;
+  }
+
+  .event-btn.active .event-label {
+    font-weight: 600;
+  }
+
+  .divider {
+    height: 1px;
+    background: var(--border);
+    margin: 16px 20px;
+  }
+
+  /* CONTENT PANEL */
+  .content {
+    flex: 1;
+    overflow-y: auto;
+    padding: 48px 60px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--border) transparent;
+  }
+
+  .event-card {
+    display: none;
+    animation: fadeIn 0.3s ease;
+  }
+
+  .event-card.visible {
+    display: block;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .card-year {
+    font-family: 'Playfair Display', serif;
+    font-size: 5rem;
+    font-weight: 900;
+    line-height: 0.9;
+    letter-spacing: -0.04em;
+    margin-bottom: 4px;
+    opacity: 0.15;
+  }
+
+  .card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    font-weight: 700;
+    line-height: 1.15;
+    margin-bottom: 6px;
+    margin-top: -32px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .card-tag {
+    display: inline-block;
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 20px;
+    margin-bottom: 28px;
+  }
+
+  .card-lead {
+    font-size: 1.15rem;
+    font-weight: 300;
+    line-height: 1.7;
+    color: #b8b0a4;
+    margin-bottom: 32px;
+    max-width: 680px;
+    border-left: 3px solid var(--border);
+    padding-left: 20px;
+    font-style: italic;
+  }
+
+  .card-body {
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1.8;
+    color: var(--text);
+    max-width: 680px;
+    margin-bottom: 32px;
+  }
+
+  .card-body p {
+    margin-bottom: 16px;
+  }
+
+  .key-concept {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left-width: 4px;
+    border-radius: 6px;
+    padding: 20px 24px;
+    max-width: 680px;
+    margin-bottom: 32px;
+  }
+
+  .key-concept .kc-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+
+  .key-concept .kc-text {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    font-weight: 300;
+  }
+
+  .stat-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    max-width: 680px;
+    margin-bottom: 32px;
+  }
+
+  .stat-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 16px;
+    text-align: center;
+  }
+
+  .stat-box .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    font-weight: 700;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .stat-box .stat-label {
+    font-size: 0.75rem;
+    color: var(--muted);
+    font-weight: 300;
+    line-height: 1.3;
+  }
+
+  .question-box {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 24px 28px;
+    max-width: 680px;
+  }
+
+  .question-box .q-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    font-weight: 600;
+    color: var(--muted);
+    margin-bottom: 12px;
+  }
+
+  .question-box .q-text {
+    font-size: 1.05rem;
+    line-height: 1.6;
+    font-style: italic;
+    color: var(--text);
+  }
+
+  /* PROGRESS BAR */
+  .progress-bar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: var(--border);
+    z-index: 100;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: var(--accent-gold);
+    transition: width 0.3s ease;
+  }
+
+  /* KEYBOARD HINT */
+  .key-hint {
+    position: fixed;
+    bottom: 12px;
+    right: 20px;
+    font-size: 0.7rem;
+    color: var(--muted);
+    background: var(--surface);
+    padding: 4px 10px;
+    border-radius: 4px;
+    border: 1px solid var(--border);
+  }
+
+  /* WELCOME SCREEN */
+  .welcome {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    height: 100%;
+    max-width: 600px;
+  }
+
+  .welcome h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 16px;
+    color: var(--text);
+  }
+
+  .welcome p {
+    font-size: 1.05rem;
+    line-height: 1.8;
+    color: var(--muted);
+    font-weight: 300;
+    margin-bottom: 12px;
+  }
+
+  .welcome .start-btn {
+    margin-top: 24px;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--accent-gold);
+    color: #000;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 6px;
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.15s;
+  }
+
+  .welcome .start-btn:hover { opacity: 0.85; }
+
+  .guiding-q {
+    margin-top: 32px;
+    padding: 20px 24px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent-gold);
+    border-radius: 6px;
+    font-size: 1rem;
+    font-style: italic;
+    color: var(--text);
+    line-height: 1.6;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-flag">🌍</div>
+  <div class="header-text">
+    <h1>Ruanda: dal colonialismo al genocidio</h1>
+    <div class="subtitle">Timeline storica · Classe 3ª media · Storia e geografia</div>
+  </div>
+  <div class="header-hint">Usa ← → per navigare<br>o clicca sulla barra laterale</div>
+</header>
+
+<main>
+  <aside class="sidebar">
+    <div class="sidebar-section">
+      <div class="sidebar-section-label">Prima del colonialismo</div>
+      <button class="event-btn" data-id="0" onclick="show(0)">
+        <span class="year-badge" style="background:#555">Pre-1884</span>
+        <span class="event-label">Il regno del Ruanda</span>
+      </button>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-section-label">Era coloniale</div>
+      <button class="event-btn" data-id="1" onclick="show(1)">
+        <span class="year-badge" style="background:#1a5276">1884</span>
+        <span class="event-label">Conferenza di Berlino</span>
+      </button>
+      <button class="event-btn" data-id="2" onclick="show(2)">
+        <span class="year-badge" style="background:#1a5276">1916</span>
+        <span class="event-label">Il Belgio prende il Ruanda</span>
+      </button>
+      <button class="event-btn" data-id="3" onclick="show(3)">
+        <span class="year-badge" style="background:#c0392b">1933</span>
+        <span class="event-label">Le carte d'identità etniche</span>
+      </button>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-section-label">Indipendenza e crisi</div>
+      <button class="event-btn" data-id="4" onclick="show(4)">
+        <span class="year-badge" style="background:#1e8449">1962</span>
+        <span class="event-label">L'indipendenza</span>
+      </button>
+      <button class="event-btn" data-id="5" onclick="show(5)">
+        <span class="year-badge" style="background:#6c3483">1990</span>
+        <span class="event-label">La guerra civile</span>
+      </button>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-section-label">Il genocidio</div>
+      <button class="event-btn" data-id="6" onclick="show(6)">
+        <span class="year-badge" style="background:#c0392b">6 apr 1994</span>
+        <span class="event-label">L'inizio</span>
+      </button>
+      <button class="event-btn" data-id="7" onclick="show(7)">
+        <span class="year-badge" style="background:#c0392b">apr–lug 1994</span>
+        <span class="event-label">100 giorni di massacri</span>
+      </button>
+      <button class="event-btn" data-id="8" onclick="show(8)">
+        <span class="year-badge" style="background:#555">1994–oggi</span>
+        <span class="event-label">Il dopoguerra</span>
+      </button>
+    </div>
+  </aside>
+
+  <section class="content" id="content">
+
+    <!-- WELCOME -->
+    <div class="event-card visible" id="card-welcome">
+      <div class="welcome">
+        <h2>Chi ha diviso il Ruanda?</h2>
+        <p>Una storia che attraversa il colonialismo europeo, l'indipendenza africana e uno dei genocidi più rapidi del XX secolo.</p>
+        <p>Esplorate la timeline cliccando gli eventi nella barra laterale, oppure usate le frecce della tastiera per navigare in ordine.</p>
+        <div class="guiding-q">
+          ❝ Le frontiere e le identità del Ruanda le hanno scelte i ruandesi? ❞
+        </div>
+        <button class="start-btn" onclick="show(0)">Inizia la timeline →</button>
+      </div>
+    </div>
+
+    <!-- CARD 0: Pre-coloniale -->
+    <div class="event-card" id="card-0">
+      <div class="card-year" style="color: #888">Pre-1884</div>
+      <div class="card-title">Il regno del Ruanda</div>
+      <span class="card-tag" style="background:#333; color:#aaa">Prima della colonizzazione</span>
+      <div class="card-lead">In Ruanda esistono già tre gruppi: Hutu (agricoltori), Tutsi (allevatori) e Twa. Ma le differenze non sono etniche — sono di lavoro e ricchezza.</div>
+      <div class="card-body">
+        <p>Il Ruanda precoloniale è un regno ben organizzato, governato da un re (Mwami) che regna su tutti i sudditi senza distinzioni di sangue. Le categorie Hutu, Tutsi e Twa esistono, ma sono fluide: un Hutu che accumula bestiame può diventare Tutsi. Un Tutsi che perde il suo gregge può diventare Hutu.</p>
+        <p>Non esiste un conflitto etnico strutturale. Le tensioni ci sono — come in ogni società — ma non sono organizzate attorno all'identità di gruppo in modo rigido. Le identità si possono cambiare nel corso di una vita.</p>
+      </div>
+      <div class="key-concept" style="border-left-color: #888">
+        <div class="kc-label" style="color:#888">Concetto chiave</div>
+        <div class="kc-text">L'identità nel Ruanda precoloniale era fluida, non fissa. Questa distinzione è fondamentale per capire tutto quello che verrà dopo.</div>
+      </div>
+      <div class="question-box">
+        <div class="q-label">Domanda guida</div>
+        <div class="q-text">Se le identità erano già presenti prima, perché poi sono diventate così pericolose?</div>
+      </div>
+    </div>
+
+    <!-- CARD 1: Berlino -->
+    <div class="event-card" id="card-1">
+      <div class="card-year" style="color: var(--accent-blue)">1884</div>
+      <div class="card-title">La Conferenza di Berlino</div>
+      <span class="card-tag" style="background: #1a5276; color:#fff">Colonialismo europeo</span>
+      <div class="card-lead">Le potenze europee si riuniscono a Berlino e si spartiscono l'Africa su una carta geografica. Nessun africano è presente al tavolo.</div>
+      <div class="card-body">
+        <p>Tra il novembre 1884 e il febbraio 1885, i rappresentanti di 14 nazioni europee (tra cui Germania, Belgio, Francia, Gran Bretagna, Italia) si incontrano a Berlino per stabilire le regole della colonizzazione africana. L'obiettivo dichiarato è evitare guerre tra europei per i territori africani.</p>
+        <p>Vengono tracciate frontiere su mappe, spesso con il righello, ignorando completamente le popolazioni che ci vivono: le lingue, i regni, i legami familiari, i fiumi naturali. Il Ruanda finisce nella sfera di influenza tedesca.</p>
+      </div>
+      <div class="key-concept" style="border-left-color: var(--accent-blue)">
+        <div class="kc-label" style="color: var(--accent-blue)">Concetto chiave</div>
+        <div class="kc-text">Le frontiere africane moderne non rispecchiano la geografia umana del continente: sono state disegnate da europei per interessi europei.</div>
+      </div>
+      <div class="stat-grid">
+        <div class="stat-box">
+          <div class="stat-num" style="color: var(--accent-blue)">14</div>
+          <div class="stat-label">nazioni europee presenti a Berlino</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num" style="color: var(--accent-blue)">0</div>
+          <div class="stat-label">africani invitati al tavolo</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num" style="color: var(--accent-blue)">~30</div>
+          <div class="stat-label">anni per colonizzare quasi tutto il continente</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CARD 2: Belgio -->
+    <div class="event-card" id="card-2">
+      <div class="card-year" style="color: var(--accent-blue)">1916</div>
+      <div class="card-title">Il Belgio prende il Ruanda</div>
+      <span class="card-tag" style="background: #1a5276; color:#fff">Colonialismo belga</span>
+      <div class="card-lead">Dopo la Prima Guerra Mondiale, il Ruanda passa dalla Germania al Belgio. Inizia una politica coloniale più sistematica e più devastante.</div>
+      <div class="card-body">
+        <p>I belgi adottano una strategia già usata dai tedeschi: l'indirect rule, ovvero governare attraverso l'élite locale. Ma scelgono di appoggiarsi esclusivamente ai Tutsi, che ritengono "naturalmente superiori" agli Hutu — più alti, con tratti fisici considerati "più europei".</p>
+        <p>Questa idea — chiamata "ipotesi Hamita" — era pseudoscienza razzista: i Tutsi sarebbero discendenti di popoli nilotici, quindi "meno africani". Era falsa, ma i belgi ci credevano e ci costruirono sopra tutta la loro politica coloniale.</p>
+        <p>I Tutsi ottennono accesso alle scuole, ai seminari, alle cariche amministrative. Gli Hutu furono sistematicamente esclusi. In pochi decenni, una distinzione fluida divenne una frattura profonda.</p>
+      </div>
+      <div class="key-concept" style="border-left-color: var(--accent-blue)">
+        <div class="kc-label" style="color: var(--accent-blue)">Concetto chiave</div>
+        <div class="kc-text">Dividere per governare: i colonizzatori spesso rafforzano le divisioni interne tra le popolazioni colonizzate per mantenere il controllo.</div>
+      </div>
+    </div>
+
+    <!-- CARD 3: Carte d'identità -->
+    <div class="event-card" id="card-3">
+      <div class="card-year" style="color: var(--accent-red)">1933</div>
+      <div class="card-title">Le carte d'identità etniche</div>
+      <span class="card-tag" style="background: #c0392b; color:#fff">Svolta decisiva</span>
+      <div class="card-lead">Il governo belga introduce le carte d'identità obbligatorie con l'indicazione dell'etnia. Da questo momento, essere Hutu o Tutsi non è più una questione di lavoro o ricchezza: è legge.</div>
+      <div class="card-body">
+        <p>Nel 1933, i funzionari belgi realizzano un censimento etnico dell'intera popolazione ruandese. Per determinare l'"appartenenza", usano criteri fisici: misurano nasi, crani, altezze. Chi possiede più di dieci mucche diventa Tutsi. Chi ne ha meno diventa Hutu.</p>
+        <p>Ogni ruandese riceve una carta d'identità che riporta: Hutu, Tutsi o Twa. Questa classificazione è ereditaria e immutabile. I figli nascono già classificati.</p>
+        <p>Quello che era fluido — e che poteva cambiare nel corso di una vita — diventa permanente e stampato su un documento di stato. L'identità smette di essere qualcosa che si vive e diventa qualcosa che si subisce.</p>
+      </div>
+      <div class="key-concept" style="border-left-color: var(--accent-red)">
+        <div class="kc-label" style="color: var(--accent-red)">Concetto chiave</div>
+        <div class="kc-text">Nel 1994, a questi check-point, i soldati usano quelle stesse carte d'identità del 1933 per identificare i Tutsi. Un documento creato sessant'anni prima diventa uno strumento di morte.</div>
+      </div>
+    </div>
+
+    <!-- CARD 4: Indipendenza -->
+    <div class="event-card" id="card-4">
+      <div class="card-year" style="color: var(--accent-green)">1962</div>
+      <div class="card-title">L'indipendenza</div>
+      <span class="card-tag" style="background: #1e8449; color:#fff">Decolonizzazione</span>
+      <div class="card-lead">Il Ruanda ottiene l'indipendenza. Ma le strutture coloniali — comprese le carte d'identità etniche — rimangono intatte.</div>
+      <div class="card-body">
+        <p>Nel 1959, con l'avvicinarsi dell'indipendenza, il Belgio cambia strategia e inizia a sostenere gli Hutu, la maggioranza. Scoppia la "Rivoluzione Sociale": una serie di violenze anti-Tutsi che costringe decine di migliaia di persone a fuggire nei paesi vicini (Uganda, Congo, Burundi).</p>
+        <p>Nel 1962, il Ruanda diventa una repubblica indipendente a maggioranza Hutu. Il paese è libero dal colonialismo belga — ma eredita tutte le sue strutture: le frontiere artificiali, le istituzioni costruite dai colonizzatori, e soprattutto le carte d'identità etniche.</p>
+        <p>Le carte d'identità non vengono abolite. I nuovi governanti Hutu le mantengono — ora però come strumento di controllo sui Tutsi.</p>
+      </div>
+      <div class="key-concept" style="border-left-color: var(--accent-green)">
+        <div class="kc-label" style="color: var(--accent-green)">Domanda fondamentale</div>
+        <div class="kc-text">L'indipendenza politica è vera decolonizzazione, se le strutture mentali e istituzionali del colonialismo rimangono intatte?</div>
+      </div>
+    </div>
+
+    <!-- CARD 5: Guerra civile -->
+    <div class="event-card" id="card-5">
+      <div class="card-year" style="color: var(--accent-purple)">1990</div>
+      <div class="card-title">La guerra civile</div>
+      <span class="card-tag" style="background: #6c3483; color:#fff">Crisi politica</span>
+      <div class="card-lead">I rifugiati Tutsi in Uganda fondano il Fronte Patriottico Ruandese (FPR) e invadono il Ruanda settentrionale. Inizia una guerra civile che durerà quattro anni.</div>
+      <div class="card-body">
+        <p>Centinaia di migliaia di Tutsi ruandesi vivono in esilio da decenni, impossibilitati a tornare. Molti dei loro figli sono cresciuti in Uganda, alcuni hanno combattuto nella guerra civile ugandese. Nel 1990 fondano il FPR e attaccano il Ruanda.</p>
+        <p>Nel 1993, gli Accordi di Arusha prevedono un cessate il fuoco e un governo di transizione che includa il FPR. Gli estremisti Hutu — il gruppo chiamato "Hutu Power" — li vivono come una resa umiliante. Cominciano a pianificare qualcosa di diverso da una soluzione politica.</p>
+        <p>Nei mesi successivi, le milizie Hutu (Interahamwe) vengono addestrate in segreto. Vengono distribuiti machete. Vengono compilate liste di nomi. Una radio — la RTLM — inizia a trasmettere messaggi di odio.</p>
+      </div>
+      <div class="key-concept" style="border-left-color: var(--accent-purple)">
+        <div class="kc-label" style="color: var(--accent-purple)">Concetto chiave</div>
+        <div class="kc-text">Il genocidio non fu spontaneo: fu pianificato mesi prima. La violenza di massa richiede organizzazione, propaganda e la disponibilità dello stato.</div>
+      </div>
+    </div>
+
+    <!-- CARD 6: 6 aprile -->
+    <div class="event-card" id="card-6">
+      <div class="card-year" style="color: var(--accent-red)">6 aprile 1994</div>
+      <div class="card-title">L'inizio</div>
+      <span class="card-tag" style="background: #c0392b; color:#fff">Il genocidio inizia</span>
+      <div class="card-lead">L'aereo del presidente Habyarimana viene abbattuto. Entro un'ora, i check-point sono già in piedi in tutta la città. Il genocidio era pronto.</div>
+      <div class="card-body">
+        <p>Alle 20:23 del 6 aprile 1994, l'aereo presidenziale viene abbattuto mentre si avvicina all'aeroporto di Kigali. Il presidente Habyarimana muore. Non è mai stato definitivamente accertato chi sparò: alcune indagini indicano gli stessi estremisti Hutu, che usarono l'attentato come pretesto.</p>
+        <p>Quello che è certo è la velocità: entro un'ora dall'abbattimento, i check-point erano già operativi in tutta la capitale. Le liste di persone da uccidere erano pronte. Le milizie erano armate e organizzate. Il genocidio non iniziò per rabbia spontanea: era stato pianificato da mesi.</p>
+        <p>Nella notte tra il 6 e il 7 aprile, vengono assassinate la prima ministra moderata Agathe Uwilingiyimana e dieci soldati belgi dell'ONU che cercavano di proteggerla. Il Belgio ritira immediatamente tutti i suoi caschi blu.</p>
+      </div>
+      <div class="key-concept" style="border-left-color: var(--accent-red)">
+        <div class="kc-label" style="color: var(--accent-red)">Dato inquietante</div>
+        <div class="kc-text">I check-point erano in piedi entro un'ora dall'abbattimento. Questo significa che chi li ha allestiti sapeva già cosa stava per succedere.</div>
+      </div>
+    </div>
+
+    <!-- CARD 7: 100 giorni -->
+    <div class="event-card" id="card-7">
+      <div class="card-year" style="color: var(--accent-red)">100 giorni</div>
+      <div class="card-title">I massacri</div>
+      <span class="card-tag" style="background: #c0392b; color:#fff">Aprile — Luglio 1994</span>
+      <div class="card-lead">In cento giorni vengono uccisi tra 500.000 e 800.000 ruandesi. Circa il 75% della popolazione Tutsi del paese. Il mondo guarda e non interviene.</div>
+      <div class="card-body">
+        <p>Le milizie Interahamwe — giovanili Hutu armate di machete — vanno di porta in porta. Le carte d'identità servono a distinguere chi va ucciso. La radio RTLM fornisce nomi, indirizzi, nascondigli. Decine di migliaia di persone cercano rifugio nelle chiese e nelle scuole: vengono massacrate lì dentro.</p>
+        <p>Il generale ONU Dallaire aveva 2.500 soldati in Ruanda. Il 21 aprile — mentre i massacri erano in corso — il Consiglio di Sicurezza votò per ridurre le truppe a 270 uomini. Gli Stati Uniti evitarono deliberatamente di usare la parola "genocidio" per non essere obbligati ad intervenire.</p>
+        <p>Il 17 luglio 1994, il FPR prende il controllo di Kigali. Il genocidio si ferma — non per intervento internazionale, ma perché uno dei belligeranti ha vinto militarmente.</p>
+      </div>
+      <div class="stat-grid">
+        <div class="stat-box">
+          <div class="stat-num" style="color: var(--accent-red)">~800.000</div>
+          <div class="stat-label">persone uccise in 100 giorni</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num" style="color: var(--accent-red)">75%</div>
+          <div class="stat-label">della popolazione Tutsi del paese</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num" style="color: var(--accent-red)">270</div>
+          <div class="stat-label">caschi blu rimasti dopo il voto ONU</div>
+        </div>
+      </div>
+      <div class="question-box">
+        <div class="q-label">Per la discussione in classe</div>
+        <div class="q-text">Se il Consiglio di Sicurezza sapeva, e ha scelto di non intervenire, chi è responsabile? Solo chi ha ucciso, o anche chi ha guardato?</div>
+      </div>
+    </div>
+
+    <!-- CARD 8: Dopoguerra -->
+    <div class="event-card" id="card-8">
+      <div class="card-year" style="color: #888">Oggi</div>
+      <div class="card-title">Il Ruanda dopo</div>
+      <span class="card-tag" style="background: #555; color:#fff">Memoria e ricostruzione</span>
+      <div class="card-lead">Il Ruanda si è ricostruito. Ha vietato le categorie etniche nelle carte d'identità. Ma la domanda rimane aperta: come si vive insieme dopo qualcosa del genere?</div>
+      <div class="card-body">
+        <p>Dal 1994, il Ruanda è governato da Paul Kagame, leader del FPR. Il paese ha abolito le categorie etniche dalle carte d'identità. Ha avviato i processi Gacaca — una forma di giustizia tradizionale comunitaria — per processare oltre un milione di persone accusate di aver partecipato al genocidio. I vicini hanno testimoniato contro i vicini. Le vittime hanno incontrato i carnefici.</p>
+        <p>Il Ruanda è oggi uno dei paesi africani con la crescita economica più rapida. Ha il parlamento con la più alta percentuale di donne al mondo. È diventato un esempio di ricostruzione post-genocidio.</p>
+        <p>Ma rimane un regime fortemente autoritario: la critica a Kagame è proibita, l'opposizione soppressa. E la memoria del genocidio è presente ovunque: ci sono memoriali, ci sono sopravvissuti, ci sono orfani. La cicatrice non si chiude.</p>
+      </div>
+      <div class="key-concept" style="border-left-color: var(--accent-gold)">
+        <div class="kc-label" style="color: var(--accent-gold)">Per concludere la lezione</div>
+        <div class="kc-text">Il Ruanda ha decostruito le categorie coloniali dalle carte d'identità — quello che non era stato fatto nel 1962. Ma è possibile cancellare davvero quello che il colonialismo ha costruito nelle menti delle persone?</div>
+      </div>
+      <div class="question-box">
+        <div class="q-label">Domanda finale</div>
+        <div class="q-text">Immaculée Ilibagiza ha scelto di perdonare l'uomo che ha ucciso sua madre. Pensate che il perdono sia possibile dopo qualcosa del genere? E il perdono è lo stesso della riconciliazione?</div>
+      </div>
+    </div>
+
+  </section>
+</main>
+
+<div class="progress-bar">
+  <div class="progress-fill" id="progress" style="width: 0%"></div>
+</div>
+<div class="key-hint">← → per navigare</div>
+
+<script>
+  const TOTAL = 9; // 0..8
+  let current = -1; // -1 = welcome
+
+  const colors = ['#555','#1a5276','#1a5276','#c0392b','#1e8449','#6c3483','#c0392b','#c0392b','#555'];
+
+  function show(id) {
+    // hide welcome
+    document.getElementById('card-welcome').classList.remove('visible');
+
+    // hide all
+    document.querySelectorAll('.event-card[id^="card-"]').forEach(c => c.classList.remove('visible'));
+
+    // show target
+    const card = document.getElementById('card-' + id);
+    if (card) {
+      card.classList.add('visible');
+      // scroll to top
+      document.getElementById('content').scrollTop = 0;
+    }
+
+    // update sidebar
+    document.querySelectorAll('.event-btn').forEach(b => b.classList.remove('active'));
+    const btn = document.querySelector('[data-id="' + id + '"]');
+    if (btn) btn.classList.add('active');
+
+    current = id;
+
+    // progress
+    const pct = ((id + 1) / TOTAL) * 100;
+    document.getElementById('progress').style.width = pct + '%';
+  }
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+      if (current < TOTAL - 1) show(current + 1);
+    }
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+      if (current > 0) show(current - 1);
+    }
+  });
+</script>
+</body>
+</html>
